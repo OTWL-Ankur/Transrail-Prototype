@@ -1,0 +1,109 @@
+/* ==========================================================================
+   charts.css — chart marks, legends, tooltip, table view
+   Mark specs: bars <= 24px with 4px rounded data-end, 2px lines,
+   >= 8px markers with 2px surface ring, hairline solid grid.
+   ========================================================================== */
+
+/* ---------- Shared tooltip ---------- */
+.chart-tooltip {
+  position: fixed; z-index: 150; pointer-events: none;
+  min-width: 140px; max-width: 260px;
+  background: var(--surface); color: var(--chart-ink);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 8px 10px;
+  font-size: var(--fs-sm);
+}
+.chart-tooltip[hidden] { display: none; }
+.tt__head { font-size: var(--fs-xs); color: var(--chart-ink-2); margin-bottom: 4px; font-weight: 600; }
+.tt__row { display: grid; grid-template-columns: 14px auto 1fr; align-items: center; gap: 6px; line-height: 1.6; }
+.tt__key { width: 12px; height: 2px; border-radius: 1px; }
+.tt__key--box { width: 10px; height: 10px; border-radius: 2px; }
+.tt__val { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--chart-ink); }
+.tt__name { color: var(--chart-ink-2); }
+.tt__hint { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--border); font-size: var(--fs-xs); color: var(--chart-ink-2); }
+
+/* ---------- Legend ---------- */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--fs-sm); color: var(--chart-ink-2); }
+.legend__item { display: inline-flex; align-items: center; gap: 7px; }
+.legend__line { width: 14px; height: 2px; border-radius: 1px; }
+.legend__box { width: 10px; height: 10px; border-radius: 2px; }
+
+/* ---------- Horizontal bar list ---------- */
+.hbars { display: flex; flex-direction: column; }
+.hbar {
+  display: grid; grid-template-columns: minmax(120px, 172px) minmax(0, 1fr);
+  align-items: center; gap: 12px;
+  width: 100%; min-height: 30px; padding: 3px 8px;
+  border: 0; border-radius: var(--radius-sm); background: none;
+  text-align: left; color: inherit;
+}
+.hbar:hover, .hbar:focus-visible { background: var(--surface-hover); }
+.hbar:hover .hbar__fill, .hbar:focus-visible .hbar__fill { filter: brightness(1.08); }
+.hbar__label { font-size: var(--fs-sm); color: var(--chart-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hbar__track { position: relative; display: flex; align-items: center; gap: 8px; height: 22px; min-width: 0; }
+.hbar__fill {
+  height: 14px; min-width: 0;
+  background: var(--series-1);
+  border-radius: 0 4px 4px 0;  /* square at baseline, rounded data-end */
+  transition: width 0.3s ease;
+}
+.hbar__val { font-size: var(--fs-sm); font-weight: 650; color: var(--chart-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hbar.is-zero .hbar__val { color: var(--text-4); font-weight: 500; }
+.hbar.is-zero .hbar__label { color: var(--text-3); }
+.hbars__group-label {
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase;
+  color: var(--text-4); padding: 10px 8px 4px; border-top: 1px solid var(--border); margin-top: 6px;
+}
+.hbars__axis { display: grid; grid-template-columns: minmax(120px, 172px) minmax(0, 1fr); gap: 12px; padding: 0 8px; }
+.hbars__baseline { border-left: 1px solid var(--chart-axis); }
+
+/* ---------- Line chart ---------- */
+.linechart { position: relative; width: 100%; }
+.linechart svg { width: 100%; overflow: visible; }
+.linechart .grid line { stroke: var(--chart-grid); stroke-width: 1; shape-rendering: crispEdges; }
+.linechart .baseline { stroke: var(--chart-axis); stroke-width: 1; shape-rendering: crispEdges; }
+.linechart .tick text { fill: var(--chart-ink-2); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.linechart .series path { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.linechart .end-dot { stroke: var(--surface); stroke-width: 2; }
+.linechart .end-label { font-size: 11.5px; font-weight: 650; fill: var(--chart-ink); font-variant-numeric: tabular-nums; }
+.linechart .crosshair { stroke: #9aa3ad; stroke-width: 1; shape-rendering: crispEdges; }
+.linechart .hover-dot { stroke: var(--surface); stroke-width: 2; }
+.linechart .hit { fill: transparent; cursor: crosshair; }
+.linechart svg:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 4px; }
+
+/* ---------- Segmented bar (part-to-whole) ---------- */
+.segbar { display: flex; gap: 2px; height: 8px; margin: 6px 0 14px; }
+.segbar__part { height: 100%; border-radius: 4px; min-width: 0; transition: flex-grow 0.3s ease; }
+.seglist { display: flex; flex-direction: column; }
+.segrow {
+  display: grid; grid-template-columns: 10px 30px minmax(0, 1fr) auto auto;
+  align-items: center; gap: 10px;
+  width: 100%; padding: 9px 8px;
+  border: 0; border-top: 1px solid var(--border); background: none;
+  text-align: left; color: inherit;
+}
+.segrow:first-child { border-top: 0; }
+.segrow:hover, .segrow:focus-visible { background: var(--surface-hover); }
+.segrow__swatch { width: 10px; height: 10px; border-radius: 2px; }
+.segrow__icon { width: 30px; height: 30px; border-radius: 8px; background: var(--slate-bg); display: grid; place-items: center; color: var(--text-2); }
+.segrow__name { font-weight: 600; font-size: var(--fs-base); }
+.segrow__sub { font-size: var(--fs-xs); color: var(--text-3); }
+.segrow__val { font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; min-width: 28px; }
+.segrow__pct { font-size: var(--fs-sm); color: var(--text-3); font-variant-numeric: tabular-nums; text-align: right; min-width: 42px; }
+
+/* ---------- Table view toggle ---------- */
+.viewtoggle.is-on { background: var(--primary-soft); color: var(--primary); border-color: #c9d8f8; }
+.chart-table { width: 100%; font-size: var(--fs-sm); }
+.chart-table th, .chart-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+.chart-table th { font-size: var(--fs-xs); color: var(--text-3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; background: var(--surface-2); }
+.chart-table td.num, .chart-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+@media print, (forced-colors: active) {
+  .hbar__fill, .segbar__part { forced-color-adjust: none; }
+}
+
+/* Tone variants for performance bars (good / watch / poor) */
+.hbar--good .hbar__fill { background: var(--st-good); }
+.hbar--warn .hbar__fill { background: var(--st-warning); }
+.hbar--bad .hbar__fill { background: var(--st-critical); }

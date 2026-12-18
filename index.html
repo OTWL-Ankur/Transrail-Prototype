@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Transrail Lighting Limited — export shipment portal: shipment tracking, documents, alerts and reports.">
+  <title>Sign in · Transrail Export Logistics</title>
+  <link rel="icon" type="image/png" href="assets/img/transrail-mark.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/charts.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/detail.css">
+</head>
+<body class="is-login">
+  <div id="app" class="app">
+    <noscript><p style="padding:24px">This portal needs JavaScript enabled.</p></noscript>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-stack" aria-live="polite"></div>
+  <div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div>
+
+  <!-- Core -->
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/config.js"></script>
+  <script src="js/core/auth.js"></script>
+  <!-- Data -->
+  <script src="js/data/master-data.js"></script>
+  <script src="js/data/shipments-seed.js"></script>
+  <script src="js/data/builder.js"></script>
+  <!-- State, rules, routing -->
+  <script src="js/core/store.js"></script>
+  <script src="js/core/logic.js"></script>
+  <script src="js/core/router.js"></script>
+  <!-- Components -->
+  <script src="js/components/icons.js"></script>
+  <script src="js/components/ui.js"></script>
+  <script src="js/components/charts.js"></script>
+  <!-- Shell & pages -->
+  <script src="js/shell/shell.js"></script>
+  <script src="js/pages/login.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+  <script src="js/pages/shipments.js"></script>
+  <script src="js/pages/shipment-detail.js"></script>
+  <script src="js/pages/documents.js"></script>
+  <script src="js/pages/alerts.js"></script>
+  <script src="js/pages/reports.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
